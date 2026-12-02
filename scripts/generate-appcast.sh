@@ -9,7 +9,7 @@ BUILD_NUMBER=$(grep CURRENT_PROJECT_VERSION "$ROOT_DIR/Config.xcconfig" | cut -d
 DMG_NAME="Reframed-${VERSION}.dmg"
 DMG_PATH="$DIST_DIR/$DMG_NAME"
 APPCAST_PATH="$DIST_DIR/appcast.xml"
-DOWNLOAD_URL="https://github.com/jkuri/Reframed/releases/download/v${VERSION}/${DMG_NAME}"
+DOWNLOAD_URL="https://github.com/hwong103/Reframed/releases/download/v${VERSION}/${DMG_NAME}"
 
 if [ ! -f "$DMG_PATH" ]; then
   echo "Error: DMG not found at $DMG_PATH"
@@ -32,16 +32,8 @@ else
   exit 1
 fi
 
-if [ -z "${REFRAMED_SPARKLE_KEY:-}" ]; then
-  echo "Error: REFRAMED_SPARKLE_KEY is not set."
-  echo "Export your EdDSA private key:"
-  echo "  .build/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys -x /tmp/sparkle_key"
-  echo "  export REFRAMED_SPARKLE_KEY=\"\$(cat /tmp/sparkle_key)\""
-  exit 1
-fi
-
 LENGTH=$(stat -f%z "$DMG_PATH")
-SIGNATURE=$(echo "$REFRAMED_SPARKLE_KEY" | "$SIGN_UPDATE" --ed-key-file - "$DMG_PATH" -p)
+SIGNATURE=$("$SIGN_UPDATE" --account Reframed-hwong103 "$DMG_PATH" -p)
 
 if [ -z "$SIGNATURE" ]; then
   echo "Error: Failed to generate EdDSA signature."
@@ -103,13 +95,13 @@ cat > "$APPCAST_PATH" << EOF
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Reframed</title>
-    <link>https://github.com/jkuri/Reframed</link>
+    <link>https://github.com/hwong103/Reframed</link>
     <description>Reframed Updates</description>
     <language>en</language>
     <item>
       <title>Version ${VERSION}</title>
       <pubDate>${PUB_DATE}</pubDate>
-      <sparkle:version>${VERSION}</sparkle:version>
+      <sparkle:version>${BUILD_NUMBER}</sparkle:version>
       <sparkle:shortVersionString>${VERSION}</sparkle:shortVersionString>
 ${DESCRIPTION_BLOCK}
       <enclosure

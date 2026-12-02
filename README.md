@@ -30,7 +30,7 @@ Via `homebrew` (recommended):
 brew install --cask jkuri/reframed/reframed
 ```
 
-Or grab the `.dmg` from [Releases](https://github.com/jkuri/reframed/releases).
+Or grab the `.dmg` from [Releases](https://github.com/hwong103/Reframed/releases).
 
 ## Features
 

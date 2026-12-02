@@ -9,7 +9,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>$(MARKETING_VERSION)</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Jan Kuri &lt;jkuri88@gmail.com&gt;</string>
 	<key>LSUIElement</key>
@@ -17,9 +17,9 @@
 	<key>SUFeedURL</key>
 	<string>https://github.com/hwong103/Reframed/releases/download/appcast/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>fbTkPksA1K4eUhGRCvIscQ7QGdUy3tstkNtWy/NstdY=</string>
+	<string>8viToWmfOOi1uR068wGd7Pm34T7LbD6L+U0dCctr1Jk=</string>
 	<key>SUEnableAutomaticChecks</key>
-	<false/>
+	<true/>
 	<key>NSScreenCaptureUsageDescription</key>
 	<string>Reframed needs screen recording access to capture your screen.</string>
 	<key>NSMicrophoneUsageDescription</key>
