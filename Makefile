@@ -12,10 +12,10 @@ DEBUG_DIR = $(BUILD_DIR)/Build/Products/Debug
 all: help
 
 build:
-	@xcodebuild -project Reframed.xcodeproj -scheme $(SCHEME) -configuration Debug build -quiet -derivedDataPath $(BUILD_DIR) -destination '$(DESTINATION)'
+	@xcodebuild -project Reframed.xcodeproj -scheme $(SCHEME) -configuration Debug build -quiet -derivedDataPath $(BUILD_DIR) -destination '$(DESTINATION)' CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=""
 
 release:
-	@xcodebuild -project Reframed.xcodeproj -scheme $(SCHEME) -configuration Release build -quiet -derivedDataPath $(BUILD_DIR) -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO
+	@xcodebuild -project Reframed.xcodeproj -scheme $(SCHEME) -configuration Release build -quiet -derivedDataPath $(BUILD_DIR) -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=""
 
 run: release
 	@open $(RELEASE_DIR)/$(APP_NAME).app
@@ -49,7 +49,7 @@ changelog:
 appcast:
 	@./scripts/generate-appcast.sh
 
-publish: tag dmg-release appcast
+publish: tag dmg appcast
 	@./scripts/publish-release.sh
 
 format:
@@ -77,5 +77,5 @@ help:
 	@echo "  tag       - Create git tag from Config.xcconfig version and generate changelog"
 	@echo "  changelog - Generate CHANGELOG.md"
 	@echo "  appcast   - Generate appcast.xml for Sparkle updates"
-	@echo "  publish   - Full release: tag + dmg-release + appcast"
+	@echo "  publish   - Full personal release: tag + ad-hoc app + DMG + Sparkle appcast"
 	@echo "  help      - Show this help"
