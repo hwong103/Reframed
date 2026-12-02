@@ -27,7 +27,7 @@ enum UpdateChecker {
   }
 
   nonisolated static func fetchLatestChangelog() async -> (version: String, changelog: String)? {
-    let urlString = "https://api.github.com/repos/hwong103/Reframed/releases/latest"
+    let urlString = "https://api.github.com/repos/hwong103/Reframed/releases?per_page=20"
     guard let url = URL(string: urlString) else { return nil }
 
     var request = URLRequest(url: url)
@@ -39,7 +39,12 @@ enum UpdateChecker {
       guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
         return nil
       }
-      let release = try JSONDecoder().decode(GitHubRelease.self, from: data)
+      let releases = try JSONDecoder().decode([GitHubRelease].self, from: data)
+      guard
+        let release = releases.first(where: {
+          $0.tagName.range(of: #"^v\d+\.\d+\.\d+$"#, options: .regularExpression) != nil
+        })
+      else { return nil }
       let version = release.tagName.trimmingCharacters(in: CharacterSet(charactersIn: "vV"))
       return (version, release.body ?? "")
     } catch {
