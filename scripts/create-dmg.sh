@@ -92,25 +92,15 @@ if [ -z "${APP_PASSWORD}" ]; then
     : "${APP_PASSWORD:=${REFRAMED_APP_PASSWORD:-}}"
 fi
 
-if [ -n "${SIGNING_IDENTITY}" ]; then
-    info "Signing app bundle with: ${SIGNING_IDENTITY}"
-
-    find "${APP_BUNDLE}/Contents/Frameworks" -type f \( -name "*.dylib" -o -name "*.framework" \) 2>/dev/null | while read -r lib; do
-        codesign --force --options runtime --sign "${SIGNING_IDENTITY}" "${lib}"
-    done
-
-    codesign --deep --force --options runtime \
-        --entitlements "${ENTITLEMENTS}" \
-        --sign "${SIGNING_IDENTITY}" \
-        "${APP_BUNDLE}"
-
-    info "Verifying code signature..."
-    codesign --verify --deep --strict "${APP_BUNDLE}"
-    info "Code signature verified"
-else
+if [ -z "${SIGNING_IDENTITY}" ]; then
     warn "No signing identity provided. DMG will not pass Gatekeeper."
     warn "Use --sign 'Developer ID Application: ...' or set REFRAMED_SIGNING_IDENTITY"
+    SIGNING_IDENTITY="-"
 fi
+
+info "Signing app bundle with: ${SIGNING_IDENTITY}"
+./scripts/sign-app.sh "${APP_BUNDLE}" "${SIGNING_IDENTITY}"
+info "Code signature verified"
 
 info "Creating DMG for ${APP_NAME} v${VERSION}..."
 
