@@ -29,7 +29,7 @@ jobs:
         run: |
           set -o pipefail
           APP=".build/Build/Products/Release/Reframed.app"
-          codesign --force --deep --sign - --entitlements Reframed/Reframed.entitlements "$APP"
+          ./scripts/sign-app.sh "$APP" -
           codesign -dv --verbose=2 "$APP"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
 

@@ -8,16 +8,15 @@ final class SparkleUpdater {
 
   private init() {
     controller = SPUStandardUpdaterController(
-      startingUpdater: false,
+      startingUpdater: true,
       updaterDelegate: nil,
       userDriverDelegate: nil
     )
-    controller.updater.automaticallyChecksForUpdates = false
+    controller.updater.automaticallyChecksForUpdates = true
     controller.updater.updateCheckInterval = 3600
   }
 
   func checkForUpdates() {
-    controller.startUpdater()
     controller.checkForUpdates(nil)
   }
 }

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-REPO_URL="https://github.com/jkuri/Reframed"
+REPO_URL="https://github.com/hwong103/Reframed"
 OUTPUT="CHANGELOG.md"
 HEADER="# Changelog"
 
